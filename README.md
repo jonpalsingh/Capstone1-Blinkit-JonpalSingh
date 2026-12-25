@@ -468,6 +468,17 @@ Other clusters mean / max : 0.92 km / 1.80 km
 
 **Conclusion:** **Distance is a bottleneck in its own right.** Even after excluding Whitefield completely, SLA compliance drops **19.54 percentage points** from `Under 1.0 km` (91.08%) to `Over 1.5 km` (71.54%), and only `Under 1.0 km` orders meet the 90% target. Whitefield averages **1.65 km** per delivered order (max 2.50 km) versus **0.92 km** elsewhere (max 1.80 km), compounding this network-wide distance penalty.
 
+```
+=== Derived figures ===
+Gap to 90% target, overall (pp)      : 5.74
+Gap to 90% target, Evening (pp)      : 19.74
+Evening share of late orders (%)     : 70.58
+Evening late rate / other hours (x)  : 4.02
+Whitefield vs next Bengaluru (pp)    : 13.85
+Whitefield share of Bengaluru late % : 42.71
+Mumbai cluster spread (pp)           : 0.29
+Distance drop excl. Whitefield (pp)  : 19.54
+```
 ---
 
 ## E4. AI-use log
