@@ -57,7 +57,7 @@ Boundary test (`<= 10` vs `< 10`):
 - `delivery_minutes <= 10`: **16,659** / 19,772 = **84.26%**
 - `delivery_minutes < 10`: **16,486** / 19,772 = **83.38%**
 - Delivered orders at exactly `10.0` minutes: **173**
-- Difference between rounded figures: **0.88 percentage points** (exact unrounded: `173 / 19,772 = 0.87%`)
+- Difference between rounded figures: **0.88 percentage points**
 
 **Published version:** `delivery_minutes <= 10` (**84.26%**). Changing a single symbol from `<=` to `<` flips 173 valid on-time orders into late orders and understates compliance by nearly 0.9 percentage points, misstating how far the network sits from the 90% target.
 
