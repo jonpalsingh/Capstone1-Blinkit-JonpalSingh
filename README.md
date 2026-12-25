@@ -412,7 +412,7 @@ Approve targeted operational audits and pilot fixes for three confirmed SLA bott
 ### What We Found
 Across 19,772 delivered orders (2–29 November 2026), overall SLA compliance (`delivery_minutes <= 10.0`) is **84.26%**—5.74 percentage points below the 90% target (3,113 late orders). Bengaluru stands at **84.92%** and Mumbai at **83.60%**. Weekly compliance dropped **5.25 percentage points** from Week 1 (86.51%) to Week 4 (81.26%).
 
-Every non-evening day-part exceeds 92% (Morning 92.19%, Midday 92.62%, Afternoon 92.83%, Night 92.89%). The three patterns tested drive statistically confirmed excess late orders (95% confidence intervals exclude zero): Evening peak hours (19:00–21:00) versus all other day-parts (+2.08 min); Whitefield versus all other clusters (+1.34 min); and Mumbai Fruits & Vegetables versus other categories in Mumbai (+1.33 min). Mumbai's four clusters sit within 0.29 percentage points (83.43%–83.72%), so ranking them individually adds no operational value.
+Every non-evening day-part exceeds 92% (Morning 92.19%, Midday 92.62%, Afternoon 92.83%, Night 92.89%). All three patterns also show slower mean delivery than their benchmarks (95% intervals exclude zero): Evening peak hours (19:00–21:00) versus all other day-parts (+2.08 min); Whitefield versus all other clusters (+1.34 min); and Mumbai Fruits & Vegetables versus other categories in Mumbai (+1.33 min). Mumbai's four clusters sit within 0.29 percentage points (83.43%–83.72%), so ranking them individually adds no operational value.
 
 **Ice Cream & Frozen** appears weak overall (83.07%) only because volume concentrates in late Evening hours. Outside Evening, Ice Cream & Frozen beats Grocery & Staples on compliance (93.67% vs 93.58%) with a mean gap of -0.11 min (95% CI: -0.25 to +0.02, includes zero)—it is **not** a bottleneck. Distance is a structural factor in its own right: even excluding Whitefield, compliance falls from 91.08% (under 1.0 km) to 71.54% (over 1.5 km).
 
@@ -426,7 +426,7 @@ Every non-evening day-part exceeds 92% (Morning 92.19%, Midday 92.62%, Afternoon
 
 ### Recommendation
 - **Audit** Evening (19:00–21:00) picking, packing, and dispatch queues across both cities to identify peak bottlenecks (cause unknown from current logs) — City Operations Heads, by 7 December 2026.
-- **Review** Whitefield catchment boundaries and rider routing for orders over 1.5 km (mean 1.65 km vs 0.92 km elsewhere; cause unknown beyond distance) — Bengaluru City Operations Head, by 11 December 2026.
+- **Review** Whitefield catchment boundaries and rider routing for orders over 1.5 km (mean 1.65 km vs 0.92 km elsewhere; Hypothesis: longer distance) — Bengaluru City Operations Head, by 11 December 2026.
 - **Inspect** Mumbai Fruits & Vegetables weighing, quality-check, and packing steps against Bengaluru stores (cause unknown from current logs) — Mumbai City Operations Head, by 11 December 2026.
 
 ### Next Steps
