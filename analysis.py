@@ -302,5 +302,23 @@ def main():
     print(f"Other clusters mean / max : {oth_dist.mean():.2f} km / {oth_dist.max():.2f} km")
 
 
+       # ---------------- Derived figures quoted in the written answers ----------------
+    late = delivered["is_late"]
+    evening = delivered["day_part"] == "Evening (19-21)"
+    comp = sql_b2.set_index("cluster")["compliance_pct"]
+    mumbai = sql_b2.loc[sql_b2["city"] == "Mumbai", "compliance_pct"]
+    blr = sql_b2.loc[sql_b2["city"] == "Bengaluru", "compliance_pct"].sort_values()
+    excl = sql_x1[sql_x1["scope"] == "Excluding Whitefield"].set_index("distance_bucket")["compliance_pct"]
+    print("\n=== Derived figures ===")
+    print(f"Gap to 90% target, overall (pp)      : {90 - pct_le10:.2f}")
+    print(f"Gap to 90% target, Evening (pp)      : {90 - 100 * (1 - late[evening].mean()):.2f}")
+    print(f"Evening share of late orders (%)     : {100 * late[evening].sum() / late.sum():.2f}")
+    print(f"Evening late rate / other hours (x)  : {late[evening].mean() / late[~evening].mean():.2f}")
+    print(f"Whitefield vs next Bengaluru (pp)    : {blr.iloc[1] - comp['Whitefield']:.2f}")
+    print(f"Whitefield share of Bengaluru late % : {100 * late[delivered['cluster'] == 'Whitefield'].sum() / late[delivered['city'] == 'Bengaluru'].sum():.2f}")
+    print(f"Mumbai cluster spread (pp)           : {mumbai.max() - mumbai.min():.2f}")
+    print(f"Distance drop excl. Whitefield (pp)  : {excl['Under 1.0 km'] - excl['Over 1.5 km']:.2f}")
+
+
 if __name__ == "__main__":
     main()
