@@ -158,6 +158,10 @@ def main():
     )
     print(piv_ev.to_string())
 
+    print("\n=== B3: Evening share of orders by category (%) ===")
+    print(delivered.groupby("category")["is_evening"]
+          .apply(lambda s: round(100 * s.eq("Evening (19-21)").mean(), 1)).to_string())
+
     # B4: Excess late orders across 3 families
     def family_excess(df, group_cols, family_name):
         g = (
