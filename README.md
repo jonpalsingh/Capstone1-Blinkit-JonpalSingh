@@ -203,9 +203,18 @@ Grocery & Staples                    71.68        93.58
 Ice Cream & Frozen                   72.34        93.67
 Personal Care & Household            70.56        93.49
 Snacks & Beverages                   72.10        93.96
+
+=== B3: Evening share of orders by category (%) ===
+category
+Dairy & Bakery               37.2
+Fruits & Vegetables          31.7
+Grocery & Staples            36.6
+Ice Cream & Frozen           49.7
+Personal Care & Household    37.8
+Snacks & Beverages           36.1
 ```
 
-Conclusion: **Fruits & Vegetables** survives both checks as a real bottleneck **only in Mumbai** (74.34% in Mumbai vs 85.99% in Bengaluru; 61.35% in Evening and still the weakest category at 88.77% outside Evening). **Ice Cream & Frozen** appears as Bengaluru's weakest category in the city split (81.89%), yet it does not survive the Evening split—it performs in line with other categories both inside Evening (72.34% vs Grocery & Staples 71.68%) and outside Evening (93.67% vs 93.58%)—so its weak overall compliance is a mix effect caused by heavier ordering during evening peak hours.
+Conclusion: **Fruits & Vegetables** survives both checks as a real bottleneck **only in Mumbai** (74.34% in Mumbai vs 85.99% in Bengaluru; 61.35% in Evening and still the weakest category at 88.77% outside Evening). **Ice Cream & Frozen** appears as Bengaluru's weakest category in the city split (81.89%), yet it does not survive the Evening split—it performs in line with other categories both inside Evening (72.34% vs Grocery & Staples 71.68%) and outside Evening (93.67% vs 93.58%)—so its weak overall compliance is a mix effect caused by heavier ordering during evening peak hours (49.7% of its orders fall in Evening, against 31.7% to 37.8% for the other categories).
 
 ---
 
