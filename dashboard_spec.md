@@ -17,6 +17,13 @@ Target: `90.00%` 10-minute delivery SLA compliance (`delivery_minutes <= 10.0`) 
 | 4 | Compliance by Cluster (Top N) | Which dark-store clusters miss target most severely by excess late orders? | Horizontal bar chart (worst to best) | `SLA Compliance %` | `cluster` | Conditional: Green `>= 90.00%`, Red `< 90.00%` | `status = 'delivered'`; Global `city` filter; `Top N Clusters` set filter | Default Top 5: Whitefield **74.46%** (+242.9), Lower Parel **83.43%** (+21.0), Andheri West **83.62%** (+15.7), Powai **83.66%** (+14.7), Bandra **83.72%** (+13.4) |
 | 5 | Compliance by Category | Which product categories fall furthest behind the 90% SLA target? | Horizontal bar chart (ascending) | `SLA Compliance %` | `category` | Conditional: Green `>= 90.00%`, Red `< 90.00%` | `status = 'delivered'`; Global `city` filter | Fruits & Veg **80.07%**, Ice Cream **83.07%**, Personal Care **84.82%**, Grocery **85.56%**, Dairy & Bakery **85.95%**, Snacks & Bev **86.06%** |
 
+**Calculated fields**
+- `On Time = IF [delivery_minutes] <= 10 THEN 1 ELSE 0 END`
+- `Is Late = IF [delivery_minutes] > 10 THEN 1 ELSE 0 END`
+- `SLA Compliance % = SUM([On Time]) / COUNT([order_id])`
+- `week_num = INT(DATEDIFF('day', #2026-11-02#, DATETIME([order_ts])) / 7) + 1`
+- `day_part = IF DATEPART('hour', DATETIME([order_ts])) <= 10 THEN 'Morning' ELSEIF DATEPART('hour', DATETIME([order_ts])) <= 14 THEN 'Midday' ELSEIF DATEPART('hour', DATETIME([order_ts])) <= 18 THEN 'Afternoon' ELSEIF DATEPART('hour', DATETIME([order_ts])) <= 21 THEN 'Evening' ELSE 'Night' END`
+
 ---
 
 ## C2. Interactivity
