@@ -23,14 +23,16 @@ Target: `90.00%` 10-minute delivery SLA compliance (`delivery_minutes <= 10.0`) 
 
 ## C2. Interactivity
 
-- **Global City Filter:** Single-select dropdown with values `(All)`, `Bengaluru`, and `Mumbai`, applied to **All Using This Data Source** (all 5 worksheets).
-- **Top-N Parameter:** `Top N Clusters` — Integer data type, current value **5**, allowable range **3 to 8** (step size 1). Drives a Tableau Set on `cluster` ranked descending by `Excess Late Orders` on Worksheet 4 only.
-- **Three Annotations:**
-  - **Mark annotation (Worksheet 4 — Whitefield bar):** `"Whitefield lags all other Bengaluru clusters by >13.8 pp (+242.9 excess late orders). Cause unknown; test distance/catchment hypothesis."` *(References: Whitefield 74.46%, 633 late, +242.9 excess vs Koramangala 88.31%.)*
-  - **Point annotation (Worksheet 2 — Week 4 dot):** `"Downward slide: -5.25 pp from Week 1 (86.51%) to Week 4 (81.26%)."` *(References: Week 1 86.51%, Week 4 81.26%.)*
-  - **Area annotation (Worksheet 3 — Evening band):** `"Evening peak (19:00–21:00) sits 19.74 pp below target and drives 70.6% of all late orders."` *(References: Evening 70.26%, 2,197 of 3,113 late orders, target 90.00%.)*
+- **Global City Filter:** Single-select dropdown with values `(All)`, `Bengaluru`, and `Mumbai`, applied to **All Using This Data Source** (all 5 worksheets) and **added to Context**, so the Top-N set is computed within the selected city.
+- **Top-N Parameter:** `Top N Clusters` — Integer data type, current value **5**, allowable range **3 to 8** (step size 1). Drives a Tableau Set on `cluster`, ranked descending by `Excess Late Orders`, on Worksheet 4 only.
+  `Excess Late Orders = SUM(IF [delivery_minutes] > 10 THEN 1 ELSE 0 END) - COUNT([order_id]) * 0.157445` (network late rate from B4).
+- **Three Annotations** (values refer to the `(All)` city view):
+  - **Mark annotation (Worksheet 4, Whitefield bar):** `"Whitefield lags all other Bengaluru clusters by >13.8 pp (+242.9 excess late orders). Cause unknown; test distance/catchment hypothesis."` *(References: Whitefield 74.46%, 633 late, +242.9 excess; next-worst Bengaluru cluster Koramangala 88.31%.)*
+  - **Point annotation (Worksheet 2, Week 4 dot):** `"Downward slide: -5.25 pp from Week 1 (86.51%) to Week 4 (81.26%)."` *(References: Week 1 86.51%, Week 4 81.26%.)*
+  - **Area annotation (Worksheet 3, Evening band):** `"Evening peak (19:00–21:00) sits 19.74 pp below target and drives 70.6% of all late orders."` *(References: Evening 70.26%, 2,197 of 3,113 late orders, target 90.00%.)*
 
 ---
+
 
 ## C3. Layout and Refresh
 
